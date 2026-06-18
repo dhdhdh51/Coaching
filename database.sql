@@ -8,10 +8,7 @@ SET NAMES utf8mb4;
 SET time_zone = '+00:00';
 SET foreign_key_checks = 0;
 
--- Optional: create & use the database
-CREATE DATABASE IF NOT EXISTS `coaching_centre`
-  DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `coaching_centre`;
+-- 
 
 -- ------------------------------------------------------------
 -- 1. admin_users
