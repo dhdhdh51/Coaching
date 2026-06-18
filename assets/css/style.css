@@ -28,13 +28,16 @@
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
 body{
+  position:relative;
   font-family:'Plus Jakarta Sans','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
   color:var(--c-ink);
   background:var(--c-bg);
   line-height:1.65;
   overflow-x:hidden;
+  width:100%;
+  max-width:100%;
 }
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -490,11 +493,12 @@ textarea.form-control{resize:vertical;min-height:110px}
 }
 @media(max-width:860px){
   .nav-menu{
-    position:fixed;top:0;right:-100%;width:300px;max-width:85%;height:100vh;background:#fff;
+    position:fixed;top:0;right:0;width:300px;max-width:85%;height:100vh;height:100dvh;background:#fff;
     flex-direction:column;align-items:stretch;gap:4px;padding:84px 20px 30px;z-index:945;
-    box-shadow:-12px 0 40px rgba(10,31,68,.18);transition:right .35s var(--ease);overflow-y:auto;
+    box-shadow:-12px 0 40px rgba(10,31,68,.18);overflow-y:auto;
+    transform:translateX(100%);transition:transform .35s var(--ease);visibility:hidden;
   }
-  .nav-menu.open{right:0}
+  .nav-menu.open{transform:translateX(0);visibility:visible}
   .nav-menu a{padding:13px 14px;font-size:1rem;border-radius:10px}
   .nav-menu a:hover{background:rgba(30,111,255,.08)}
   .hamburger{display:block}

@@ -94,11 +94,10 @@ $navItems = [
         <?php foreach ($navItems as $key => $it): ?>
           <li><a href="<?= e($it[1]) ?>" class="<?= $active === $key ? 'active' : '' ?>"><?= e($it[0]) ?></a></li>
         <?php endforeach; ?>
-        <li style="margin-top:8px"><a href="<?= e(url('demo-booking.php')) ?>" class="btn btn-primary btn-block" style="color:#fff">Book Free Demo</a></li>
+        <li class="nav-menu-cta"><a href="<?= e(url('demo-booking.php')) ?>" class="btn btn-primary btn-block" style="color:#fff">Book Free Demo</a></li>
       </ul>
 
       <div class="nav-actions">
-        <a href="<?= e(url('demo-booking.php')) ?>" class="btn btn-primary btn-sm" style="display:none">Book Demo</a>
         <a href="<?= e(url('demo-booking.php')) ?>" class="btn btn-primary btn-sm desktop-cta">Book Free Demo</a>
         <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
           <span></span><span></span><span></span>
@@ -110,7 +109,8 @@ $navItems = [
 <div class="nav-overlay" id="navOverlay"></div>
 <style>
 .desktop-cta{display:inline-flex}
-@media(max-width:860px){.desktop-cta{display:none}}
+.nav-menu-cta{display:none}
+@media(max-width:860px){.desktop-cta{display:none}.nav-menu-cta{display:block;margin-top:8px}}
 </style>
 
 <main>
