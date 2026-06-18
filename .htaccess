@@ -1,0 +1,45 @@
+# ============================================================
+#  Premium Coaching Centre - root .htaccess (Apache)
+# ============================================================
+
+Options -Indexes
+DirectoryIndex index.php
+
+# Protect sensitive files from direct access
+<FilesMatch "(^config\.php$|^functions\.php$|\.sql$|^header\.php$|^footer\.php$|^README\.md$)">
+    Require all denied
+</FilesMatch>
+
+# Disallow access to .git and hidden files
+RedirectMatch 404 /\.git
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Basic compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Browser caching for static assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+
+
+# Friendly URLs for dynamic SEO files
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+    RewriteRule ^robots\.txt$ robots.php [L]
+</IfModule>

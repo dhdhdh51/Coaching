@@ -1,0 +1,13 @@
+# Uploaded content (keep folders, ignore files)
+uploads/images/*
+uploads/files/*
+!uploads/images/.gitkeep
+!uploads/files/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Local config overrides (optional)
+config.local.php
